@@ -1,0 +1,618 @@
+---
+title: "Composición y distribución de peces óseos en hábitats de Barú, Colombia"
+author: "Geraldine Guantiva Herrera"
+date: "2026-12-11"
+bibliography: references.bib
+format:
+  html:
+    embed-resources: true
+    code-fold: true
+editor: visual
+---
+
+## 1. INTRODUCCIÓN
+
+Los arrecifes coralinos constituyen ecosistemas marinos de elevada importancia ecológica debido a la diversidad biológica que albergan, su complejidad estructural y las funciones que desempeñan en los ambientes costeros. Estas formaciones proporcionan espacios de alimentación, refugio, reproducción y desarrollo para numerosos organismos marinos. Entre sus principales componentes se encuentran los peces arrecifales, cuya composición y distribución representan elementos importantes para comprender la estructura de las comunidades biológicas asociadas a estos ecosistemas. La disponibilidad de refugios, la complejidad del sustrato y las condiciones ambientales pueden influir en la distribución de las especies y en la composición de los ensamblajes de peces. En el Caribe colombiano, los arrecifes coralinos presentan una considerable diversidad de ambientes y organismos asociados. En el complejo arrecifal de las islas del Rosario y la isla de Barú se han identificado diferentes unidades geomorfológicas y ecológicas, cuya distribución refleja la heterogeneidad espacial de estos ecosistemas [@cendales2002]. Esta diversidad de ambientes constituye un escenario de interés para estudiar la composición biológica y las relaciones entre los organismos y las características de sus hábitats. La península de Barú representa una zona de particular interés para la investigación de la biodiversidad marina. [@rodríguez2023], mediante el estudio de comunidades bentónicas, peces y conectividad genética de corales, documentaron 82 especies de peces en sectores arrecifales de esta región. Los autores destacaron la importancia de estos ambientes por su diversidad biológica y su conectividad con áreas marinas protegidas cercanas. De manera complementaria, investigaciones desarrolladas en otros sectores del Caribe colombiano han permitido describir la composición de las comunidades de peces asociadas a ambientes coralinos y su distribución a diferentes profundidades [@benavides-serrato2023]; [@sernarodríguez2016]. Estos antecedentes evidencian la importancia de considerar tanto las características del hábitat como las condiciones de profundidad al estudiar la distribución de los peces arrecifales. La distribución de los organismos marinos puede estar relacionada con diferentes características ambientales, entre ellas la profundidad y la estructura del hábitat. Los cambios en estas condiciones pueden generar diferencias en la disponibilidad de refugios, recursos alimenticios y espacios adecuados para el desarrollo de las especies. Por esta razón, comparar los registros biológicos entre distintos tipos de hábitat permite identificar patrones de distribución y explorar posibles asociaciones entre las variables ambientales y la información biológica disponible. No obstante, estas relaciones deben interpretarse considerando las características del método de muestreo y la naturaleza de los registros utilizados. Los registros de ocurrencia biológica constituyen una fuente de información útil para estudiar la biodiversidad, debido a que permiten documentar la presencia de organismos, su identificación taxonómica y algunas características relacionadas con el lugar y las condiciones de observación. Sin embargo, estos registros no representan necesariamente un inventario completo de las comunidades presentes ni permiten establecer por sí solos la abundancia real de una población. En consecuencia, el análisis de variables como el número de individuos reportados, la profundidad mínima, el tipo de hábitat y la etapa de vida permite caracterizar la información disponible, identificar patrones exploratorios y reconocer posibles diferencias entre los ambientes documentados, manteniendo las limitaciones propias de los datos de ocurrencia. En este contexto, el presente estudio tiene como objetivo analizar exploratoriamente los registros de peces óseos pertenecientes a la clase Teleostei en la isla de Barú, Colombia, mediante la descripción de su composición taxonómica y la evaluación de las diferencias en las variables biológicas y ambientales seleccionadas. Para ello, se utilizaron 726 registros provenientes de una base de datos de biodiversidad, considerando como variables cuantitativas el número de individuos reportados (individualCount) y la profundidad mínima registrada (minimumDepthInMeters), y como variables cualitativas el tipo de hábitat (habitat) y la etapa de vida (lifeStage). A partir de esta información, se plantea la siguiente pregunta de investigación: ¿Cómo varían la cantidad de individuos reportados y la profundidad mínima registrada entre los distintos tipos de hábitat de los peces óseos (Teleostei) documentados en la isla de Barú, Colombia? Como hipótesis exploratoria, se plantea que los registros de peces óseos presentan diferencias en la cantidad de individuos reportados y en la profundidad mínima registrada entre los distintos tipos de hábitat. Estas diferencias permitirían identificar variaciones en los patrones de registro biológico asociados a los ambientes documentados, sin asumir que representan necesariamente diferencias en la abundancia real de las poblaciones.
+
+## 2. METODOLOGÍA
+
+Para el desarrollo de este trabajo se utilizó una base de datos de registros biológicos correspondientes a la isla de Barú, Colombia, suministrada por la Fundación Grupo Argos [@bermúdez2025]. El conjunto de datos contiene inicialmente 1.412 registros y 80 variables relacionadas con información biológica, taxonómica y geográfica de los organismos documentados. La información fue importada y procesada mediante el lenguaje de programación R, utilizando el entorno de desarrollo Posit. Inicialmente, se realizó una exploración de la estructura y composición de los datos para identificar las variables disponibles, sus características y su pertinencia para el desarrollo de la investigación. Para delimitar el objeto de investigación, se seleccionaron exclusivamente los registros pertenecientes a la clase taxonómica *Teleostei*, correspondiente a los peces óseos. Este procedimiento permitió obtener un subconjunto de 726 registros, que constituyó la base de datos utilizada en los análisis posteriores. Se seleccionaron cuatro variables principales, clasificadas en dos grupos. Las variables cuantitativas fueron `individualCount`, correspondiente al número de individuos reportados en cada registro, y `minimumDepthInMeters`, que representa la profundidad mínima documentada, expresada en metros. Por otra parte, las variables cualitativas fueron `habitat`, relacionada con el tipo de hábitat registrado, y `lifeStage`, que identifica la etapa de vida del organismo, diferenciando entre adultos y juveniles. Adicionalmente, se consideró la variable `scientificName` para describir la composición taxonómica de los registros. En la etapa de procesamiento se verificó la presencia de datos faltantes en las cuatro variables principales. Esta revisión permitió establecer que ninguna presentaba valores ausentes dentro del subconjunto de registros seleccionado. Posteriormente, se desarrolló un análisis exploratorio de datos. Para las variables cuantitativas se calcularon medidas de tendencia central y dispersión, con el fin de describir su comportamiento y variabilidad. Para las variables cualitativas se elaboraron tablas de frecuencia que permitieron examinar la distribución de los registros según el tipo de hábitat y la etapa de vida. Asimismo, se describió la frecuencia de aparición de los nombres científicos registrados. Finalmente, se elaboraron tablas y representaciones gráficas mediante herramientas de R, particularmente el paquete `ggplot2`, con el propósito de visualizar la distribución del número de individuos reportados, las profundidades documentadas y las diferencias observadas entre los tipos de hábitat y las etapas de vida.
+
+## 3. RESULTADOS
+
+### 3.1. Descripción general de los datos
+
+```{r}
+# Importación de la base de datos
+datos <- read.delim(
+  "occurrence.txt",
+  sep = "\t",
+  header = TRUE,
+  stringsAsFactors = FALSE
+)
+
+# Selección de los registros de peces óseos
+peces <- subset(datos, class == "Teleostei")
+
+# Tabla de descripción general
+tabla_general <- data.frame(
+  Indicador = c(
+    "Registros de la base original",
+    "Variables de la base original",
+    "Registros de peces óseos",
+    "Variables de los registros seleccionados"
+  ),
+  Resultado = c(
+    nrow(datos),
+    ncol(datos),
+    nrow(peces),
+    ncol(peces)
+  )
+)
+
+knitr::kable(
+  tabla_general,
+  caption = "Descripción general de la base de datos"
+)
+```
+
+A partir de la base de datos original, compuesta por 1.412 registros y 80 variables, se seleccionaron 726 registros correspondientes a peces óseos de la clase *Teleostei*.
+
+En este subconjunto se identificaron 76 nombres científicos diferentes, distribuidos en cinco tipos de hábitat: corales, algas sobre escombros, arena, cascajo y pastos marinos.
+
+Respecto a la etapa de vida, se encontraron 655 registros clasificados como adultos (90,22 %) y 71 como juveniles (9,78 %).
+
+La revisión de las variables principales utilizadas en el análisis no evidenció valores faltantes, por lo que se conservaron los 726 registros para el análisis exploratorio.
+
+### 3.2. Análisis de datos faltantes
+
+```{r}
+# Identificación de datos faltantes
+faltantes <- colSums(
+  is.na(peces[, c(
+    "individualCount",
+    "minimumDepthInMeters",
+    "habitat",
+    "lifeStage"
+  )])
+)
+
+# Tabla de datos faltantes
+tabla_faltantes <- data.frame(
+  Variable = names(faltantes),
+  Datos_faltantes = as.numeric(faltantes)
+)
+
+knitr::kable(
+  tabla_faltantes,
+  caption = "Datos faltantes en las variables seleccionadas"
+)
+
+```
+
+Cuando se realiza la revisión de los datos faltantes fué posible identificar que las cuatro variables que se seleccionaron no presentaron valores ausentes en todos los registros con los que se está trabajando, esto indica que la información correspondiente al número de individuos, la profundidad mínima, el hábitat y la etapa de vida se encuentra completa. Por ende no fué necesario excluir registros por ausencia de información en estas variables.
+
+### 3.3. Análisis descriptivo de las variables cuantitativas
+
+```{r}
+# Estadísticas descriptivas de las variables cuantitativas
+
+resumen_cuantitativas <- data.frame(
+  Variable = c("Número de individuos", "Profundidad mínima (m)"),
+  Media = c(
+    mean(peces$individualCount),
+    mean(peces$minimumDepthInMeters)
+  ),
+  Mediana = c(
+    median(peces$individualCount),
+    median(peces$minimumDepthInMeters)
+  ),
+  Desviacion_estandar = c(
+    sd(peces$individualCount),
+    sd(peces$minimumDepthInMeters)
+  ),
+  Minimo = c(
+    min(peces$individualCount),
+    min(peces$minimumDepthInMeters)
+  ),
+  Maximo = c(
+    max(peces$individualCount),
+    max(peces$minimumDepthInMeters)
+  )
+)
+
+knitr::kable(
+  resumen_cuantitativas,
+  digits = 2,
+  caption = "Estadísticas descriptivas de las variables cuantitativas"
+)
+```
+
+El análisis descriptivo de las variables cuantitativas permitió identificar diferencias en el comportamiento del número de individuos reportados y la profundidad mínima registrada.
+
+Para la variable número de individuos, se obtuvo una media de 5,25 y una mediana de 3, lo que indica que, aunque el valor central de los registros corresponde a tres individuos, existen registros con cantidades superiores que elevan el promedio. La desviación estándar de 7,12 refleja una variabilidad considerable en los valores reportados, los cuales oscilaron entre 1 y 70 individuos.
+
+En cuanto a la profundidad mínima, se obtuvo una media de 8,60 metros y una mediana de 8,39 metros. La cercanía entre ambos valores indica que las medidas de tendencia central presentan un comportamiento relativamente similar. La desviación estándar fue de 3,54 metros, mientras que los registros presentaron profundidades entre 0,80 y 15 metros.
+
+En conjunto, estos resultados permiten describir la variabilidad de las cantidades de individuos reportadas y de las profundidades documentadas en los registros analizados.Cuando se realiza el análisis descriptivo de las variables, es posible identificar diferencias en su distribución.
+
+Para la variable número de individuos, se obtuvo una media de 5,25 y una mediana de 3, con valores comprendidos entre 1 y 70 individuos. La diferencia entre la media y la mediana sugiere que algunos registros presentan cantidades considerablemente superiores al valor central, lo que puede influir en el incremento del promedio y generar una mayor dispersión de los datos.
+
+Por otra parte, la variable profundidad mínima presentó una media de 8,60 metros y una mediana de 8,39 metros, con valores comprendidos entre 0,80 y 15 metros. La proximidad entre ambas medidas indica que sus valores centrales son similares. En conjunto, estos resultados permiten describir la variabilidad de las cantidades de individuos reportadas y de las profundidades documentadas en los registros de peces analizados.
+
+### 3.4. Distribución gráfica de las variables cuantitativas
+
+```{r}
+# Gráfico 1. Distribución del número de individuos
+
+grafica_individuos <- ggplot2::ggplot(
+  peces,
+  ggplot2::aes(x = individualCount)
+) +
+  ggplot2::geom_histogram(
+    binwidth = 5,
+    fill = "steelblue",
+    color = "black"
+  ) +
+  ggplot2::labs(
+    title = "Distribución del número de individuos",
+    x = "Número de individuos reportados",
+    y = "Frecuencia de registros"
+  ) +
+  ggplot2::theme_minimal()
+
+grafica_individuos
+```
+
+El histograma muestra una concentración de registros en cantidades bajas de individuos reportados, mientras que la frecuencia disminuye a medida que aumenta el número de individuos. Asimismo, se observa una cola extendida hacia la derecha, asociada a la presencia de algunos registros con cantidades elevadas, que alcanzan hasta 70 individuos. Este comportamiento refleja una distribución asimétrica positiva y es coherente con los resultados descriptivos, en los que la media (5,25) es superior a la mediana (3). Por lo tanto, se identifica un predominio de registros con pocos individuos reportados y una menor frecuencia de registros con cantidades superiores.
+
+```{r}
+# Gráfico 2. Distribución de la profundidad mínima
+
+grafica_profundidad <- ggplot2::ggplot(
+  peces,
+  ggplot2::aes(x = minimumDepthInMeters)
+) +
+  ggplot2::geom_histogram(
+    binwidth = 1,
+    fill = "darkseagreen3",
+    color = "black"
+  ) +
+  ggplot2::labs(
+    title = "Distribución de la profundidad mínima",
+    x = "Profundidad mínima (metros)",
+    y = "Frecuencia de registros"
+  ) +
+  ggplot2::theme_minimal()
+
+grafica_profundidad
+```
+
+En este gráfico se observa que la distribución de la profundidad mínima registrada muestra una concentración considerable de observaciones entre los 7 y 10 metros, con una frecuencia especialmente elevada alrededor de los 8 metros. Sin embargo, también se identifican registros en profundidades inferiores y superiores, lo que evidencia variabilidad en las profundidades documentadas. Se destaca, además, una acumulación de observaciones en el valor de 15 metros, que constituye uno de los puntos con mayor frecuencia dentro de la distribución. Por otra parte, la proximidad entre la media (8,60 metros) y la mediana (8,39 metros) indica que ambas medidas de tendencia central presentan valores similares. En conjunto, estos resultados permiten caracterizar el comportamiento de la variable y reconocer los intervalos de profundidad en los que se concentra una mayor cantidad de registros.
+
+### 3.5. Análisis descriptivo de las variables cualitativas
+
+```{r}
+# Frecuencia de registros por hábitat
+frecuencia_habitat <- as.data.frame(
+  table(peces$habitat)
+)
+
+names(frecuencia_habitat) <- c(
+  "Habitat",
+  "Frecuencia"
+)
+
+knitr::kable(
+  frecuencia_habitat,
+  caption = "Frecuencia de registros según el hábitat"
+)
+```
+
+La distribución de los registros según el hábitat muestra una concentración marcada en el ambiente de corales, con 502 registros. En segundo lugar, se encuentran las algas sobre escombros, con 169 registros. Los demás hábitats presentan frecuencias menores: arena, con 32 registros; pastos marinos, con 15; y cascajo, con 8.
+
+Estos resultados evidencian que los registros de peces analizados están representados principalmente en ambientes coralinos. Sin embargo, esta distribución describe la composición de la base de datos y no permite concluir, por sí sola, que los peces prefieran este tipo de hábitat.
+
+```{r}
+# Frecuencia de registros por etapa de vida
+frecuencia_etapa <- as.data.frame(
+  table(peces$lifeStage)
+)
+
+names(frecuencia_etapa) <- c(
+  "Etapa_de_vida",
+  "Frecuencia"
+)
+
+knitr::kable(
+  frecuencia_etapa,
+  caption = "Frecuencia de registros según la etapa de vida"
+)
+```
+
+Al analizar la etapa de vida, se observa un predominio de registros clasificados como adultos, con 655 observaciones, mientras que los juveniles presentan 71 observaciones. Esto demuestra que los adultos representan la mayor proporción de los registros incluidos en el análisis.
+
+Esta diferencia describe la distribución de las etapas de vida dentro de la base de datos, pero no demuestra por sí sola que exista un predominio de adultos en la población real de peces de la isla de Barú.
+
+### 3.6. Relación entre el hábitat y la etapa de vida
+
+```{r}
+# Tabla de relación entre hábitat y etapa de vida
+
+tabla_habitat_etapa <- as.data.frame(
+  table(peces$habitat, peces$lifeStage)
+)
+
+names(tabla_habitat_etapa) <- c(
+  "Habitat",
+  "Etapa_de_vida",
+  "Frecuencia"
+)
+
+knitr::kable(
+  tabla_habitat_etapa,
+  caption = "Distribución de registros según hábitat y etapa de vida"
+)
+
+
+# Gráfico de registros por hábitat y etapa de vida
+
+grafica_habitat_etapa <- ggplot2::ggplot(
+  peces,
+  ggplot2::aes(x = habitat, fill = lifeStage)
+) +
+  ggplot2::geom_bar(position = "dodge") +
+  ggplot2::labs(
+    title = "Registros de peces según hábitat y etapa de vida",
+    x = "Hábitat",
+    y = "Frecuencia de registros",
+    fill = "Etapa de vida"
+  ) +
+  ggplot2::theme_minimal()
+
+grafica_habitat_etapa
+```
+
+La distribución conjunta del hábitat y la etapa de vida muestra que los registros de adultos superan a los de juveniles en las cinco categorías de hábitat. La mayor cantidad de observaciones se concentra en el ambiente de corales, con 458 registros de adultos y 44 de juveniles. Le siguen las algas sobre escombros, con 157 adultos y 12 juveniles.
+
+En los demás hábitats se presenta el mismo comportamiento: arena registra 25 adultos y 7 juveniles; cascajo, 6 adultos y 2 juveniles; y pastos marinos, 9 adultos y 6 juveniles.
+
+Estos resultados permiten identificar diferencias en la distribución de las etapas de vida según el hábitat registrado. No obstante, las frecuencias observadas describen únicamente la composición de los datos disponibles y no permiten establecer por sí solas una relación causal o una preferencia de hábitat.
+
+### 3.7. Distribución de la profundidad mínima según el hábitat
+
+```{r}
+# Distribución de la profundidad mínima según el hábitat
+
+grafica_profundidad_habitat <- ggplot2::ggplot(
+  peces,
+  ggplot2::aes(
+    x = habitat,
+    y = minimumDepthInMeters,
+    fill = habitat
+  )
+) +
+  ggplot2::geom_boxplot() +
+  ggplot2::labs(
+    title = "Profundidad mínima según el hábitat",
+    x = "Hábitat",
+    y = "Profundidad mínima (metros)"
+  ) +
+  ggplot2::theme_minimal() +
+  ggplot2::theme(
+    legend.position = "none",
+    axis.text.x = ggplot2::element_text(
+      angle = 25,
+      hjust = 1
+    )
+  )
+
+grafica_profundidad_habitat
+```
+
+El diagrama de cajas permite comparar la distribución de la profundidad mínima registrada entre los diferentes tipos de hábitat. Se observa que los ambientes de corales y algas sobre escombros presentan una mayor variabilidad en las profundidades documentadas. Por su parte, los registros correspondientes a arena se concentran en profundidades relativamente altas. En cambio, para cascajo y pastos marinos se observa un único valor registrado en cada hábitat, por lo que no es posible evaluar su variabilidad.
+
+Al comparar las medianas, se identifican diferencias entre los hábitats: algas sobre escombros presenta una mediana de 7,85 metros; arena, 9,18 metros; cascajo, 15 metros; corales, 8,39 metros; y pastos marinos, 0,80 metros. Estas diferencias permiten describir cómo varían las profundidades mínimas registradas según el hábitat, sin establecer necesariamente una relación causal entre ambas variables.
+
+```{r}
+#| echo: false
+#| message: false
+library(dplyr)
+library(knitr)
+
+peces %>%
+  group_by(habitat) %>%
+  summarise(
+    n = n(),
+    Media = mean(minimumDepthInMeters),
+    Mediana = median(minimumDepthInMeters),
+    Desviacion = sd(minimumDepthInMeters),
+   Minimo = min(minimumDepthInMeters),
+Q1 = quantile(minimumDepthInMeters, 0.25),
+Q3 = quantile(minimumDepthInMeters, 0.75),
+Maximo = max(minimumDepthInMeters),
+IQR = IQR(minimumDepthInMeters),
+    .groups = "drop"
+  ) %>%
+  kable(
+    digits = 2,
+    caption = "Estadísticos descriptivos de la profundidad mínima según el hábitat"
+  )
+```
+
+Los resultados muestran diferencias en las profundidades mínimas registradas entre los distintos tipos de hábitat. El ambiente de arena presentó la mayor profundidad media, con 10,82 metros, seguido de corales, con 8,65 metros, y algas sobre escombros, con 8,43 metros. Por su parte, cascajo presentó una media de 15 metros, mientras que pastos marinos registró la menor media, con 0,80 metros.
+
+En cuanto a la variabilidad, algas sobre escombros presentó la mayor desviación estándar, con 4,19 metros, seguida de corales, con 3,00 metros, y arena, con 2,66 metros. En contraste, cascajo y pastos marinos presentaron una desviación estándar de cero, debido a que todos sus registros tuvieron el mismo valor de profundidad mínima.
+
+Estas diferencias permiten caracterizar la distribución de las profundidades documentadas entre los hábitats. Sin embargo, deben interpretarse considerando que el número de registros varía considerablemente entre las categorías, especialmente en cascajo y pastos marinos.
+
+Adicionalmente, los cuartiles y el rango intercuartílico permitieron examinar la dispersión del 50 % central de las observaciones en cada hábitat. En algas sobre escombros, este intervalo se encuentra entre 5,68 y 9,72 metros, mientras que en corales comprende valores entre 6,47 y 10,20 metros. En el hábitat de arena, el intervalo se ubica entre 9,18 y 15 metros.
+
+Por otra parte, en cascajo y pastos marinos los valores de Q1 y Q3 coinciden, al igual que el rango intercuartílico es igual a cero. Esto indica que no se observó variabilidad en las profundidades registradas dentro de estas dos categorías. En conjunto, estas medidas complementan la información del diagrama de cajas y permiten describir con mayor detalle la distribución de las profundidades mínimas según el hábitat.
+
+### Análisis inferencial de la profundidad mínima según el hábitat
+
+```{r}
+#| echo: false
+#| message: false
+
+peces %>%
+  group_by(habitat) %>%
+  summarise(
+    registros = n(),
+    eventos = n_distinct(eventID),
+    .groups = "drop"
+  ) %>%
+  knitr::kable(
+    caption = "Cantidad de registros y eventos de muestreo según el hábitat"
+  )
+```
+
+```{r}
+#| echo: false
+#| message: false
+
+tabla_eventos <- peces %>%
+  group_by(habitat, eventID) %>%
+  summarise(
+    registros = n(),
+    profundidad_media = mean(minimumDepthInMeters),
+    profundidad_mediana = median(minimumDepthInMeters),
+    .groups = "drop"
+  )
+
+knitr::kable(
+  tabla_eventos,
+  digits = 2,
+  caption = "Profundidad mínima resumida por evento y hábitat"
+)
+```
+
+La revisión de los eventos de muestreo permitió identificar que los 726 registros analizados se encuentran distribuidos en 31 eventos, los cuales presentan una representación diferente según el tipo de hábitat. Los ambientes de corales concentraron la mayor cantidad de eventos, con 19, seguidos de algas sobre escombros, con 8. Por su parte, arena presentó 2 eventos, mientras que cascajo y pastos marinos registraron uno cada uno.
+
+Al examinar la profundidad mínima por evento y hábitat, se identificó que los registros pertenecientes a un mismo evento presentan valores de profundidad iguales dentro de cada grupo. Esto indica que las observaciones no deben considerarse automáticamente como independientes, debido a que varios registros comparten una misma unidad de muestreo.
+
+Esta característica es relevante para la selección de los procedimientos estadísticos posteriores, ya que permite reconocer la estructura de agrupación de los datos y la necesidad de considerar los eventos de muestreo al evaluar las diferencias de profundidad entre hábitats.
+
+```{r}
+#| echo: false
+#| message: false
+
+profundidad_eventos <- peces %>%
+  group_by(habitat, eventID) %>%
+  summarise(
+    profundidad = first(minimumDepthInMeters),
+    .groups = "drop"
+  )
+
+profundidad_eventos %>%
+  group_by(habitat) %>%
+  summarise(
+    eventos = n(),
+    media = mean(profundidad),
+    mediana = median(profundidad),
+    desviacion = sd(profundidad),
+    minimo = min(profundidad),
+    maximo = max(profundidad),
+    .groups = "drop"
+  ) %>%
+  knitr::kable(
+    digits = 2,
+    caption = "Estadísticos de profundidad según los eventos de muestreo"
+  )
+```
+
+Los resultados muestran diferencias en las profundidades mínimas registradas entre los eventos de muestreo de los distintos hábitats. Arena presentó la mayor profundidad media, con 12,09 metros, seguida de cascajo, con 15 metros, corales, con 8,71 metros, y algas sobre escombros, con 8,33 metros. Por su parte, pastos marinos presentó la menor profundidad media, con 0,80 metros.
+
+Sin embargo, es importante considerar que la cantidad de eventos es desigual entre los hábitats. Mientras que corales cuenta con 19 eventos y algas sobre escombros con 8, arena tiene únicamente 2, y cascajo y pastos marinos cuentan con uno cada uno. Esta diferencia limita la posibilidad de realizar comparaciones estadísticas inferenciales confiables entre todas las categorías. Por esta razón, los resultados deben interpretarse principalmente desde una perspectiva descriptiva.
+
+```{r}
+#| echo: false
+#| message: false
+
+peces %>%
+  group_by(habitat, eventID) %>%
+  summarise(
+    individuos_reportados = sum(individualCount, na.rm = TRUE),
+    .groups = "drop"
+  ) %>%
+  group_by(habitat) %>%
+  summarise(
+    eventos = n(),
+    media = mean(individuos_reportados),
+    mediana = median(individuos_reportados),
+    desviacion = sd(individuos_reportados),
+    minimo = min(individuos_reportados),
+    maximo = max(individuos_reportados),
+    .groups = "drop"
+  ) %>%
+  knitr::kable(
+    digits = 2,
+    caption = "Resumen de individuos reportados por evento y hábitat"
+  )
+```
+
+El análisis del número de individuos reportados por evento muestra diferencias entre los tipos de hábitat. El ambiente de corales presentó la mayor media, con 140,37 individuos reportados por evento, seguido de algas sobre escombros, con 114,88. Por su parte, arena registró una media de 78,50 individuos, mientras que pastos marinos presentó 54 y cascajo 18. En cuanto a la variabilidad, arena presentó la mayor desviación estándar, con 85,56 individuos, seguida de corales, con 60,47, y algas sobre escombros, con 52,22. En cascajo y pastos marinos no fue posible calcular esta medida debido a que cada hábitat cuenta con un único evento de muestreo. Estos resultados permiten describir diferencias en la cantidad de individuos reportados entre los eventos de los distintos hábitats. Sin embargo, deben interpretarse con precaución, debido a la desigual representación de eventos entre las categorías y a que los valores corresponden a registros de muestreo, no a estimaciones de abundancia poblacional.
+
+```{r}
+#| echo: false
+#| message: false
+
+individuos_eventos <- peces %>%
+  group_by(habitat, eventID) %>%
+  summarise(
+    individuos_reportados = sum(individualCount, na.rm = TRUE),
+    .groups = "drop"
+  )
+
+ggplot2::ggplot(individuos_eventos,
+                ggplot2::aes(x = habitat, y = individuos_reportados)) +
+  ggplot2::geom_boxplot(fill = "lightblue", alpha = 0.6) +
+  ggplot2::geom_jitter(width = 0.15, size = 2) +
+  ggplot2::labs(
+    title = "Individuos reportados por evento según el hábitat",
+    x = "Tipo de hábitat",
+    y = "Individuos reportados por evento"
+  ) +
+  ggplot2::theme_minimal() +
+  ggplot2::theme(
+    axis.text.x = ggplot2::element_text(angle = 35, hjust = 1)
+  )
+tabla_eventos <- individuos_eventos %>%
+  count(habitat, name = "Número de eventos") %>%
+  mutate(
+    Porcentaje = round(
+      `Número de eventos` / sum(`Número de eventos`) * 100, 2
+    )
+  )
+
+knitr::kable(
+  tabla_eventos,
+  digits = 2,
+  caption = "Distribución de los eventos de muestreo según el hábitat",
+  col.names = c(
+    "Tipo de hábitat",
+    "Número de eventos",
+    "Porcentaje (%)"
+  ),
+  align = "lrr",
+  booktabs = TRUE
+)
+```
+
+El diagrama de cajas permite observar la distribución del número de individuos reportados por evento en los diferentes tipos de hábitat. Los ambientes de corales y algas sobre escombros presentan las medianas más elevadas, con valores aproximados de 140 y 129 individuos, respectivamente. Por su parte, arena registra una mediana de 78,5 individuos. En cuanto a la dispersión, se observa variabilidad entre los eventos de corales, algas sobre escombros y arena. Los valores más altos se encuentran en el ambiente de corales, donde un evento alcanza aproximadamente 264 individuos reportados. En contraste, cascajo y pastos marinos presentan un único evento cada uno, por lo que no es posible evaluar la variabilidad dentro de estas categorías. En conjunto, el gráfico evidencia diferencias en la cantidad de individuos reportados entre los eventos de muestreo. Sin embargo, estas diferencias deben interpretarse considerando la desigual cantidad de eventos por hábitat y sin asumir que representan diferencias en la abundancia real de las poblaciones de peces.
+
+```{r}
+#| echo: false
+#| message: false
+
+individuos_eventos <- peces %>%
+  group_by(habitat, eventID) %>%
+  summarise(
+    individuos_reportados = sum(individualCount, na.rm = TRUE),
+    .groups = "drop"
+  )
+
+diagnostico_poisson <- individuos_eventos %>%
+  summarise(
+    numero_eventos = n(),
+    media = mean(individuos_reportados),
+    varianza = var(individuos_reportados),
+    dispersion = varianza / media
+  )
+
+knitr::kable(
+  diagnostico_poisson,
+  digits = 2,
+  caption = "Evaluación inicial de la dispersión de individuos reportados"
+)
+```
+
+```{r}
+#| echo: false
+#| message: false
+
+individuos_eventos %>%
+  arrange(desc(individuos_reportados)) %>%
+  slice_head(n = 5) %>%
+  knitr::kable(
+    digits = 0,
+    caption = "Cinco eventos con mayor número de individuos reportados"
+  )
+```
+
+La revisión de los cinco eventos con mayor número de individuos reportados muestra que todos corresponden al hábitat de corales. El valor más elevado se registró en el evento P4E4, con 264 individuos, seguido de P6E5, con 220; P5E6, con 197; P3E5, con 195; y P8E7, con 183 individuos. Este resultado evidencia una concentración de los valores más altos en los eventos asociados a ambientes coralinos. No obstante, debe considerarse que corales es también el hábitat con mayor representación en la base de datos, por lo que esta observación no permite concluir que exista una mayor abundancia real de peces en dicho ambiente.
+
+```{r}
+#| echo: true
+#| message: false
+
+modelo_binomial <- MASS::glm.nb(
+  individuos_reportados ~ habitat,
+  data = individuos_eventos
+)
+
+coeficientes <- as.data.frame(
+  summary(modelo_binomial)$coefficients
+)
+
+coeficientes$Habitat <- rownames(coeficientes)
+rownames(coeficientes) <- NULL
+
+names(coeficientes)[1:4] <- c(
+  "Coeficiente",
+  "Error estándar",
+  "Valor Z",
+  "Valor p"
+)
+
+tabla_modelo <- coeficientes %>%
+  dplyr::filter(Habitat != "(Intercept)") %>%
+  dplyr::mutate(
+    Habitat = gsub("habitat", "", Habitat),
+    `Valor p` = ifelse(
+      `Valor p` < 0.001,
+      "<0.001",
+      sprintf("%.3f", `Valor p`)
+    )
+  )
+
+knitr::kable(
+  tabla_modelo,
+  booktabs = TRUE,
+  caption = "Resultados de la regresión binomial negativa según el hábitat",
+  col.names = c(
+    "Hábitat",
+    "Coeficiente",
+    "Error estándar",
+    "Valor Z",
+    "Valor p"
+  )
+)
+```
+
+El modelo de regresión binomial negativa permitió explorar la relación entre el tipo de hábitat y la cantidad de individuos reportados por evento. Se utilizó algas sobre escombros como categoría de referencia para comparar los demás ambientes. Los resultados mostraron que arena (p = 0,343), corales (p = 0,345) y pastos marinos (p = 0,165) no presentaron diferencias estadísticamente significativas respecto a la categoría de referencia. Por otra parte, cascajo presentó un coeficiente negativo de -1,853 y un valor p de 0,001, lo que indica una diferencia estadística respecto a algas sobre escombros dentro del modelo ajustado. Sin embargo, este último resultado debe interpretarse con especial precaución, debido a que cascajo cuenta con un único evento de muestreo. Esta limitación reduce la solidez de la comparación y dificulta generalizar el resultado. En consecuencia, el modelo constituye una aproximación exploratoria de las diferencias entre los eventos registrados y no permite establecer conclusiones definitivas sobre la abundancia de peces en los distintos hábitats.
+
+## 4. Discusión
+
+Los resultados muestran que los registros de peces óseos de la isla de Barú presentan una distribución desigual entre los hábitats estudiados. Los ambientes de corales concentraron la mayor cantidad de registros (502), seguidos de algas sobre escombros (169), mientras que arena, pastos marinos y cascajo tuvieron una representación considerablemente menor. También se identificó un predominio de registros clasificados como adultos (655) frente a juveniles (71). Estos resultados describen la composición de la base de datos, pero no permiten afirmar que los peces prefieran los ambientes coralinos ni que exista un predominio equivalente en las poblaciones naturales. En cuanto a las variables cuantitativas, la cantidad de individuos reportados presentó una distribución asimétrica, con predominio de valores bajos y algunos registros elevados. Al resumir esta variable por evento, corales y algas sobre escombros presentaron las mayores medias, con 140,37 y 114,88 individuos reportados, respectivamente. Por otra parte, las profundidades mínimas mostraron diferencias entre los hábitats: arena presentó una media de 12,09 metros por evento, corales de 8,71 y algas sobre escombros de 8,33 metros. Sin embargo, cascajo y pastos marinos estuvieron representados por un solo evento cada uno, lo que limita la comparación de sus resultados. El modelo de regresión binomial negativa permitió explorar la relación entre el hábitat y la cantidad de individuos reportados por evento. Aunque se identificó una diferencia estadística entre cascajo y algas sobre escombros, este resultado debe interpretarse con precaución, debido a que cascajo cuenta con un único evento de muestreo. Además, el diagnóstico del modelo mostró eventos con una influencia elevada sobre las estimaciones. Entre las principales limitaciones del estudio se encuentran la representación desigual de los hábitats, la cantidad reducida de eventos en algunas categorías y el carácter observacional de los registros. Por tanto, los resultados permiten caracterizar los datos disponibles, pero no establecer conclusiones definitivas sobre la abundancia real ni las preferencias de hábitat de los peces.
+
+## 5. Conclusión
+
+El análisis de los registros de peces óseos (Teleostei) documentados en la isla de Barú, Colombia, permitió caracterizar la composición y distribución de las observaciones según los diferentes tipos de hábitat, así como examinar las variaciones en la cantidad de individuos reportados y la profundidad mínima registrada. Se identificó una mayor representación de registros en los ambientes de corales y algas sobre escombros, mientras que los demás hábitats presentaron frecuencias considerablemente menores. Asimismo, se observó un predominio de registros correspondientes a individuos adultos y una distribución asimétrica de la cantidad de individuos reportados, con mayor concentración de valores bajos. En relación con la profundidad mínima, se encontraron diferencias descriptivas entre los hábitats, destacándose la variabilidad observada en corales y algas sobre escombros. Por su parte, el análisis por eventos permitió reconocer que las cantidades de individuos reportados también varían entre los ambientes estudiados. El modelo de regresión binomial negativa permitió explorar estas diferencias, aunque sus resultados deben interpretarse con precaución debido a la sobredispersión inicial, la influencia de algunos eventos y la representación desigual de los hábitats. En respuesta a la pregunta de investigación, se concluye que los registros analizados presentan variaciones en la cantidad de individuos reportados y en las profundidades mínimas entre los diferentes tipos de hábitat de la isla de Barú. Sin embargo, estas variaciones describen el comportamiento de los datos disponibles y no permiten establecer diferencias definitivas en la abundancia real de las poblaciones ni preferencias de hábitat. Por tanto, se considera necesario contar con un muestreo más equilibrado y estandarizado que permita fortalecer futuras investigaciones sobre la distribución de los peces óseos en esta zona del Caribe colombiano.
+
+# 6. REFERENCIAS BIBLIOGRÁFICAS
+
+## Referencias utilizadas
+
+Bermúdez, A., Ahumada Cabarcas, D. G., Bravo Rodríguez, A. E., Herrera Medina, Y., Navas, S. G. R., Zapata Ramírez, P. A., Aguilar Pérez, M. I., Hernández Hamon, H. A., Alegría Ortega, Á. P., David Gutiérrez, D., Rosero Melo, L. D., Henao Vargas, C. A., Osorio, A., & Díaz Escobar, J. M. (2026). Biodiversidad en la isla de Barú para el proyecto levantamiento de información de línea de base (versión 1.0) \[Conjunto de datos de ocurrencia\]. Fundación Grupo Argos. https://doi.org/10.15472/mktpug
+
+Reyes-Nivia, M. C., Rodríguez-Ramírez, A., & Garzón-Ferreira, J. (2004). Peces asociados a formaciones coralinas de cinco áreas del Caribe colombiano: Listado de especies y primeros registros para las áreas. Boletín de Investigaciones Marinas y Costeras, 33, 101–115. https://doi.org/10.25268/bimc.invemar.2004.33.0.250
+
+Rodríguez, L., Acosta, A., González-Zapata, F. L., Gómez-Corrales, M., Marrugo, M., Alvarado-Ch., E. M., Dueñas, L. F., Andrade, J., Gutiérrez-Cala, L., & Sánchez, J. A. (2023). Conservation at the edge: Connectivity and opportunities from non-protected coral reefs close to a National Park in the Colombian Caribbean. Biodiversity and Conservation, 32, 1493–1522. https://doi.org/10.1007/s10531-022-02539-x
+
+## Información del entorno de análisis
+
+```{r}
+sessionInfo()
+```
